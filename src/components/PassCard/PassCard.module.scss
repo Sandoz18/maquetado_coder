@@ -8,17 +8,22 @@
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
+  margin-top: 0.8rem;
+  margin-bottom: 2rem;
+  
 
 
   @include m.desktop {
     flex-direction: row;
     max-width: 980px;
     margin: 0 auto;
+    margin-bottom: 2rem;
   }
 
   .passInfo,
   .passCard {
     width: 100%;
+    margin-bottom: 1rem;
   }
 
   .passInfo {
@@ -108,7 +113,7 @@
   font-size: 1.2rem;
   font-weight: 800;
   margin-top: 0.5rem;
-  text-transform:uppercase;
+  text-transform: uppercase;
 }
 
 .cardSubtitle {

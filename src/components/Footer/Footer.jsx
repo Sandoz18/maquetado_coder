@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './Footer.module.scss';
-import Logo from '../../assets/logo-01.png';
+import Logo from '../../assets/logo3-01.png';
 import NavLinks from '../NavLinks/NavLinks';
 import {Link} from 'react-router-dom';
 

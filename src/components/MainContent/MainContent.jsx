@@ -4,9 +4,8 @@ import { Cards } from '../Cards/Cards.jsx';
 import { useEffect, useState } from 'react';
 import { Newsletter } from '../Newsletter/Newsletter.jsx';
 import { PassCard } from '../PassCard/PassCard.jsx';
-import {ExplorarAtracciones} from '../ExplorarAtracciones/ExplorarAtracciones.jsx';
+import { ExplorarAtracciones } from '../ExplorarAtracciones/ExplorarAtracciones.jsx';
 export const MainContent = () => {
-  // Corrección 1: Booleans y null verdaderos (sin comillas)
   const [resultado, setResultado] = useState(null);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState(null);
@@ -33,35 +32,35 @@ export const MainContent = () => {
   }, []);
 
   const manejarClickHashtag = async (hashtag) => {
-    // Corrección 2: Invocación de funciones setter entre paréntesis
+
     setCargando(true);
     setError(null);
     setResultado(null);
 
-    // Corrección 3: El try/catch vive DENTRO de manejarClickHashtag
-  try {
-    const res = await fetch("http://127.0.0.1:5001/migracion-react/us-central1/generarRecomendacion", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ hashtag }),
-    });
 
-    const data = await res.json();
+    try {
+      const res = await fetch("http://127.0.0.1:5001/migracion-react/us-central1/generarRecomendacion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hashtag }),
+      });
 
-    if (!res.ok) {
-      // 🔴 Esto va a imprimir en la consola qué dijo el servidor
-      console.log("Respuesta del servidor con error:", data);
-      throw new Error(data.error || "Error en el servidor");
+      const data = await res.json();
+
+      if (!res.ok) {
+
+        console.log("Respuesta del servidor con error:", data);
+        throw new Error(data.error || "Error en el servidor");
+      }
+
+      setResultado(data);
+    } catch (err) {
+      console.error("Detalle exacto del error:", err);
+      setError(err.message);
+    } finally {
+      setCargando(false);
     }
-
-    setResultado(data);
-  } catch (err) {
-    console.error("Detalle exacto del error:", err);
-    setError(err.message);
-  } finally {
-    setCargando(false);
-  }
-}; // La función cierra recién acá
+  };
 
   return (
     <div className={styles.mainContent}>
@@ -78,11 +77,7 @@ export const MainContent = () => {
         Argentina como nunca antes!
       </p>
 
-      <PassCard/>
-     
-
-      {/* Contenedor de hashtags */}
-      <div className={styles.hashtagsContainer}>
+      {/* <div className={styles.hashtagsContainer}>
         {hashtags.map((tag) => (
           <button
             key={tag}
@@ -93,14 +88,14 @@ export const MainContent = () => {
             {tag}
           </button>
         ))}
-      </div>
+      </div> */}
 
-      {/* Mensajes de feedback */}
-      {cargando && <p className={styles.loadingText}>Consultando a Gemini...</p>}
-      {error && <p className={styles.errorText}>{error}</p>}
 
-      {/* Tarjeta de resultado */}
-        {resultado && (
+      {/*   {cargando && <p className={styles.loadingText}>Consultando a Gemini...</p>}
+      {error && <p className={styles.errorText}>{error}</p>} */}
+
+
+      {/*        {resultado && (
   <div className={styles.tarjetaRecomendacion}>
     <button className={styles.btnCerrar} onClick={() => setResultado(null)}>×</button>
     <span className={styles.badgeIa}>Recomendación IA</span>
@@ -117,22 +112,29 @@ export const MainContent = () => {
       </a>
     )}
   </div>
-)}
+)} */}
 
-      <Cards />
+
+      <div className={styles.destionationsBlock}>
+        <PassCard />
+        <Cards />
+      </div>
 
       <h5 className={styles.mainFootertitle}>Descubrí Argentina con Wunderlust</h5>
       <h6 className={styles.mainFooterSubtitle}>
         Explorá nuevos destinos, descubrí lugares recomendados por otros
-         viajeros y encontrá alojamientos y actividades que se adapten a vos.
-          Armá tu itinerario y tené todo tu viaje organizado en un solo lugar.
+        viajeros y encontrá alojamientos y actividades que se adapten a vos.
+        Armá tu itinerario y tené todo tu viaje organizado en un solo lugar.
       </h6>
 
 
-     <ExplorarAtracciones/>
-      <Newsletter />
+      <div className={styles.closingBlock}>
+        <ExplorarAtracciones />
+        <Newsletter />
+      </div>
 
-  
+
+
     </div>
   );
 };

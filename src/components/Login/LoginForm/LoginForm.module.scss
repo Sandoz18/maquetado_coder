@@ -1,0 +1,121 @@
+@use "../../../styles/variables" as v;
+@use "../../../styles/mixins" as m;
+
+.loginFormContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #0A1118;
+    min-height: 700px;
+    width: 100%;
+    box-sizing: border-box;
+
+    .spantitle {
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+        margin-top: 1.5rem;
+
+    }
+
+    .closeBtn {
+        margin-top: 1.2rem;
+        appearance: none;
+        background: #dfc7c7;
+        border: none;
+        border-radius: 8px;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        &:active {
+            transform: scale(0.94);
+        }
+
+        &:focus-visible {
+            outline: 2px solid #f5b915; 
+            outline-offset: 2px;
+        }
+
+    }
+
+    .loginForm {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        margin-top: 4rem;
+
+    }
+
+    .logintitle {
+        display: flex;
+        flex-direction: row;
+        margin-top: 3rem;
+
+
+        &:hover {
+            color: #ffc107;
+        }
+    }
+
+    .label {
+        display: block;
+        margin-top: 2rem;
+    }
+
+    .passwordWrapper {
+        width: 100%;
+        position: relative;
+
+    }
+
+    .input {
+        background-color: rgb(217, 217, 226);
+    }
+
+
+    .toggleBtn {
+        width: 2rem;
+        height: 2rem;
+        position: absolute;
+        right: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #0A1118;
+        cursor:pointer
+    }
+
+    .sendBtn {
+        display: flex;       
+        border-radius: 50px;
+        max-width: 200px;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        margin: 0 auto;       
+        padding: 0.5rem 1rem;
+        background-color: #ffc107;
+        color: #0A1118;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor:pointer;
+    }
+}

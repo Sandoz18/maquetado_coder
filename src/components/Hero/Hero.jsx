@@ -37,14 +37,15 @@ export const Hero = () => {
         <div className={styles.heroCard}>
 
         <h1 className={styles.heroTitle}>
-          Argentina te espera
+          Argentina
+           te espera
         </h1>
 
         <h2 className={styles.heroSubtitle}>
           Vení a descubrirla
         </h2>
         
-        <div className={styles.searchWidget}>
+       {/*<div className={styles.searchWidget}>
           <div className={styles.searchInput}>
             <span className={styles.searchLabel}>¿A dónde querés ir?</span>
             <div className={styles.inputWrapper}>
@@ -70,7 +71,8 @@ export const Hero = () => {
           <button className={styles.heroBtn}>
             Buscar
           </button>
-          </div>          
+          </div> */ }    
+
         </div>
       </div>
     </header>

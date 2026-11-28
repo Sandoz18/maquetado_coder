@@ -2,13 +2,21 @@
 @use "../../styles/mixins" as m;
 
 .Login{   
-    width: 80px;
-    height:80px;
+    display:flex;
     justify-content: center;
     align-items: center;
     text-align:center;
     color:aliceblue;
-    margin-right:18px;
+
+    
+}
+
+.LoginIconContainer{
+    background-color: rgb(34, 44, 52);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+   
 }
 
 
@@ -19,8 +27,20 @@
 
     i{
         font-size: 1.3rem;
-        margin-top: 25px;
+       
     }
+}
+
+.Modal{
+    position:absolute;
+    top:0;
+    right:0;
+    width: 90%;
+
+    @include m.desktop{
+        width:30%;
+    }
+   
 }
 
 

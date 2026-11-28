@@ -3,16 +3,16 @@
 
 .mainContent {
   background-color: v.$color-dark;
-  min-height: 100vh;
+  min-height: 90vh;
   width: 100%;
-  color: #d5dbe3;
-  padding-top: 20px;
-  padding-bottom: 200px;
+  color: #d5dbe3; 
+  padding-bottom: 100px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   text-align: center;
   padding: 1.5rem;
+  margin-top: 0;
 }
 
 .mainTitle {
@@ -24,30 +24,42 @@
 
 
   @include m.desktop{
-    font-size: 2;
+    font-size: 2.2rem;
   }
 
 }
 
 .mainSubtitle {
-  color: #d5dbe3;
+  color: #ffffff;
   font-size: 1.2rem;
   text-align: center;
   font-weight: 300;
+  text-transform: uppercase;
+
+
+  @include m.desktop{
+    font-size: 1.2rem;
+  }
 
 }
 
 .mainText {
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.2rem;
+  line-height: 1.2;
   padding: 1.5rem;
-  text-align: center;
-  max-width: 920px;
+  text-align: left;
+  max-width: 1020px;
   margin: 0 auto;
+  padding-bottom: 2.5rem;
+}
+
+.destionationsBlock{  
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 .mainFootertitle {
-  margin-top: 5rem;
+  margin-top: 4rem;
   font-size: 1.5rem;
   width: 100%;
   text-align: center;
@@ -62,7 +74,7 @@
   text-align: start;
 }
 
-//hashtags
+/*
 
 .hashtagsContainer {
   display: flex;
@@ -78,7 +90,8 @@
 
   @include m.desktop {
     flex-direction: row;
-    width:60%;
+    width:80%;
+    font-size: 1.2em;
 
   }
 }
@@ -191,4 +204,8 @@
   &:hover {
     text-decoration: underline;
   }
+}*/
+
+.closingBlock{
+  margin-top: 4rem;
 }

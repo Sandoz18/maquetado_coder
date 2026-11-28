@@ -59,7 +59,7 @@ export const ExplorarAtracciones = () => {
             </div>
 
 
-            <button onClick={() => navigate('/TodasLasAtracciones')} className={styles.todasBtn}>Ver todas las atracciones</button>
+            <button onClick={() => navigate('/TodasLasAtracciones')} className={styles.todasBtn}>Ver todo</button>
         </div>
 
 

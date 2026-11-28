@@ -5,7 +5,7 @@
     box-sizing: border-box;
     width:100%;    
     max-width: 100%;
-    margin: 4rem auto;
+    margin: 3rem auto;
     text-align: center;
     padding: 0 1rem;
     font-family: system-ui, -apple-system, sans-serif;
@@ -17,16 +17,18 @@
 
 
     .exploradorMainTitle {
-        font-size: 1.85rem;
-        font-weight: 700;
-        letter-spacing: 1px;
+        font-size: 1.5rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        line-height: 1.5rem;
         color: #0081c9;
         text-transform: uppercase;
     }
 
     .exploradorTitle {
         font-size: 1.8rem;
-        font-weight: 800;
+        line-height: 1.8rem;
+        font-weight: 500;
         margin: 0.5rem 0;
         color: #f0e5e5;
     }
