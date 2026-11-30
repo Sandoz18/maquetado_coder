@@ -2,48 +2,72 @@
 @use "../../styles/mixins" as m;
 
 .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: v.$color-dark;
+    padding: 1rem 1.5rem;
     position: sticky;
     top: 0;
     z-index: 100;
     width: 100%;
-    height: auto;
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    background: v.$color-dark;
-    padding: 1rem;
-    align-items: center;
+    height: 80px;
 
 
     @include m.desktop {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
+        padding: 3rem 4rem;
+        height: 80px;
 
     }
 
     .desktopNav {
         display: none;
 
+
         @include m.desktop {
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 20px;
+            justify-content: center;
+            gap: 30px;
+            flex: 2;
+            
 
         }
     }
 
+    .rightSectionContainer {
+        display: flex;
+        align-items: center;
+        gap: 15px;
 
+        @include m.desktop {
+        flex: 1;
+        justify-content:flex-end;
+    }
+    }
+
+    
 
 }
 
 .logoContainer {
-    align-self: flex-start;
     display: flex;
     align-items: center;
+    text-decoration: none;
+
+    @include m.desktop {
+        flex: 1;
+    }
 }
 
 .logo {
-    width: 5em;
+    width: 6em;
     height: auto;
+
+
+    @include m.desktop {
+       
+        transition: opacity 0.2s;
+    }
 }

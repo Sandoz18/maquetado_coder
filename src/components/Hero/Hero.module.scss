@@ -2,72 +2,175 @@
 @use "../../styles/mixins" as m;
 
 .heroContainer {
+  position:relative;
   width: 100%;
-  position: relative;
+  min-height: 400px;  
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 8px;
 
-
-
-  @include m.desktop {
-    height: 95vh;
+  @include m.desktop {   
+    min-height: 550px;
   }
-
 }
 
 .backgroundVideo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+  position: absolute;  
+  inset: 0;
+  z-index: 0;
 
   video {
     width: 100%;
-    height: 100%;
+    height:100%;
     object-fit: cover;
     object-position: center;
+
+
+    @include m.desktop{      
+      height: 100%;
+    }
   }
 
+  &::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(16, 21, 24, 0.5) 0%,
+        rgba(16, 21, 24, 0.2) 50%,
+        rgba(16, 21, 24, 0.7) 100%);
+  }
 }
 
-.heroOverlay {
-  position: relative;
+.heroOverlay { 
   z-index: 1;
   height: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: column;  
   text-align: center;
-  padding: 20px;
-  background-color: rgba(0, 0, 0, 0.2);
+  padding: 1.5rem;
+  overflow: hidden;
+
+  @include m.desktop {
+   margin-top: 6rem;
+  }
 
   .heroTitle {
-    padding-top: 45px;
-    font-size: clamp(2.5rem, 5vw, 2.5rem);
+    font-size: 2.2rem;
     line-height: 1.1;
-    font-size: 2.3rem;
-    font-weight: 600;
-    letter-spacing: 2.5px;
+    font-weight: 800;   
+    color: v.$color-brand;
+    margin-top:0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 
+
+    @include m.desktop {
+      font-size: 3rem;
+      
+    }
   }
 
   .heroSubtitle {
     color: #dddfe1;
     font-size: 1.8rem;
-    font-weight: 400;
-    letter-spacing: 2px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-family:'Din';
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+
+    @include m.desktop {      
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      letter-spacing: 3px;
+    }
+  }
+
+  /* .heroCard {
+    background: rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+
+    @include m.desktop {
+      max-width: 550px;
+      margin:4px;
+
+
+    }
+  }
+
+  .searchWidget {
+    border-radius: 25px;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 0;
+    line-height: 1.1rem;
+    z-index: 2;
+
+
+
+    @include m.desktop {
+      background-color: #eef0ee;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 40px;
+      padding: 0.5rem;
+      width: 100%;
+      max-width: 520px;
+
+    }
+
+    .searchInput {
+      border: none;
+      outline: none;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 40px;
+      border-color: #ffffff;
+      align-items: center;
+
+    }
+
+    .searchLabel {
+      border: none;
+      color: #ffffff;
+      font-size: 1rem;
+      align-items: center;
+      height: 1rem;
+
+      @include m.desktop {
+        color: #000000;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+      }
+
+    }
+
   }
 
   .heroBtn {
     color: v.$color-dark;
     background-color: v.$color-brand;
     border: none;
-    border-radius: 8px;
+    border-radius: 30px;
     min-height: 34px;
     padding: 0.8rem 1.5rem;
     font-size: clamp(0.875rem, 2.5vw, 1.125rem);
@@ -75,16 +178,67 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: auto;
-    margin-top: 4rem;
+    width: 100%;
+
+    @include m.desktop {
+      width: auto;
+    }
+
 
     &:hover {
       background-color: #e5a900;
       color: #164047;
 
-
     }
   }
+*/
 
+ 
+}
+
+
+/*
+.input {
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  text-align: center;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: transparent;
+  position: relative;
+  z-index: 1;
 
 }
+
+.inputWrapper {
+  position: relative;
+  background-color: #ffff;
+  border-radius: 40px;
+  height: 40px;
+  margin: 8px 0 0 0;
+  align-items: center;
+
+
+  @include m.desktop {
+    background-color: transparent;
+    height: 20px;
+
+  }
+
+}
+
+.inputFantasma {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  color: #aaa;
+  background: transparent;
+  border: none;
+  pointer-events: none;
+  font: inherit;
+  padding: inherit;
+}*/

@@ -1,0 +1,213 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.destinosContainer {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    width: 100%;
+    
+}
+
+
+.destinosTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #224259;
+    margin: 16px;   
+    text-align: center;    
+    line-height: 2rem;
+}
+
+.destinosText {
+    text-align: center;
+    margin: 8px;
+    letter-spacing: 1px;
+    width: 80%;
+    margin: 0 auto;
+    line-height: 1rem;
+    font-family: 'Inter';
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+$border-radius: 16px;
+$shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.1);
+$shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+$transition-time: 0.4s ease;
+
+//cards
+.cardsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+
+}
+
+.destinoCard {
+    width: 300px;
+    height: 320px;
+    background-color: #ffff;
+    border-radius: $border-radius;
+    overflow: hidden;
+    box-shadow: $shadow-soft;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform $transition-time, box-shadow $transition-time;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: $shadow-hover;
+    }
+}
+
+.destinoCardImage {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+
+
+}
+
+.destinoCardTitle {
+    text-align: center;
+    margin: 5px;
+    font-weight: 600;
+
+}
+
+.exploraContainer {
+    background-color: #224259;
+    margin-top: 15px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.exploraTitle {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffff;
+
+    @include m.desktop {
+        font-size: 2rem;
+    }
+}
+
+.exploraSubtitle {
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+    color: #ffff;
+
+    @include m.desktop {
+        font-size: 1.8rem;
+    }
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    padding: 9px;
+    gap: 2rem;
+
+    a {
+        i {
+            font-size: 2rem;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+        }
+    }
+}
+
+.galleryContainer {
+    display:flex;
+    gap: 12px;
+    padding:0 16px 8px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+     scroll-snap-type: x mandatory;
+
+    @include m.desktop {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 240px;
+        overflow:visible;
+        max-width:1600px;
+        margin:0 auto;
+        padding:2rem;
+    }
+
+    .galleryItem {
+        position:relative;
+        flex: 0 0 80%;
+        height: 280px;
+        margin:0;
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+         scroll-snap-align: center;
+        //transition: transform 0.3s ease;
+
+       // &:hover {
+        //    transform: translateY(-4px);
+       // }
+
+        @include m.desktop{
+            flex:unset;
+            height:auto;
+
+            &first-child{
+                grid-column: span 2;
+                grid-row:span 2;
+            }
+        }
+    }
+
+    .galleryImage {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+       transition: transform 0.4s ease;
+    }
+
+    .galleryCaption{
+        position:absolute;
+        inset: auto 0 0 0;
+        padding:28px 12px 10px;
+        display:flex;
+        flex-direction: column;
+        text-align:left;
+        color:#ffff;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+        transition:opacity 0.25s, ease;
+
+        span{
+            font-size:0.85rem;
+            opacity:0.85;
+        }
+    }
+
+    @media (hover:hover){
+        .galleryCaption{
+            opacity:0;
+        }
+
+        .galleryItem:hover{
+            .galleryCaption{
+                opacity:1;
+            }
+            .galleryImage{
+                transform: scale(1.05);
+            }
+        }
+    }
+}

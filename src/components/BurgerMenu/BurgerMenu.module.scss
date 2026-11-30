@@ -3,14 +3,18 @@
 
 
 .burgerMenu {
+    display:flex;
+    align-items: center;
     justify-content: center;
-    display: block;
+
 
 
     .burgerButton {
-        border: none;
-        background-color: transparent;
+        display: flex;
+        align-items: center;
+        border: none;        
         color: v.$text-inverse;
+        background-color: transparent;
         text-align: center;
         font-size: 2rem;
 
@@ -25,12 +29,16 @@
     position: fixed;
     right: 0;
     top: 0;
-    min-width: 90%;
-    min-height: 80%;
+    width: 70%;
+    min-height: 50%;
     background-color: v.$color-dark;
-    color: v.$text-inverse;
-    z-index: 1000;
+    color: v.$text-inverse;   
+    padding-top:5rem;
+    text-align: center;
+  
 }
+
+
 
 .closeButton {
     position: absolute;

@@ -1,9 +1,10 @@
 import React from 'react';
 import styles from './Footer.module.scss';
-import Logo from '../../assets/logo-01.png';
+import Logo from '../../assets/logo3-01.png';
 import NavLinks from '../NavLinks/NavLinks';
+import {Link} from 'react-router-dom';
 
-const socialLinks = [
+export const socialLinks = [
     { href: "#", label: 'Facebook', iconClass: 'bi bi-facebook' },
     { href: "#", label: 'Instagram', iconClass: 'bi bi-instagram' },
     { href: "#", label: 'TikTok', iconClass: 'bi bi-tiktok' }
@@ -15,16 +16,18 @@ export const Footer = () => {
         <footer className={styles.footer}>
 
             <div className={styles.LogoContainer}>
+                <Link to="/">
                 <img className={styles.logo} src={Logo} alt="Logo" />
+                </Link>
             </div>
 
             <div className={styles.centerContainer}>
-                <h4>MAPA DEL SITIO</h4>
+                <h4 className={styles.mapaSitio}>MAPA DEL SITIO</h4>
                 <NavLinks />
                 <div className={styles.terms}>
                     <a href="/terminos-y-condiciones" className={styles.link}>Términos y Condiciones</a>
                 </div>
-                <p>&copy; 2026 Wunderlust. All rights reserved.</p>
+                <p className={styles.copy}>&copy; 2026 Wunderlust. All rights reserved.</p>
             </div>
 
             <div className={styles.social}>

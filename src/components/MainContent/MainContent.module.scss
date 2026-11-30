@@ -1,66 +1,99 @@
 @use "../../styles/variables" as v;
 @use "../../styles/mixins" as m;
 
-.mainContent {  
-    background-color: v.$color-dark;
-    min-height: 100vh;
-    width: 100%;
-    color: #fff;
-    padding-top: 40px;
-    padding-bottom: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    padding: 1.5rem;
+.mainContent {
+  background-color: v.$color-dark;
+  min-height: 90vh;
+  width: 100%;
+  color: #d5dbe3; 
+  padding-bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 0;
 }
 
 .mainTitle {
-    font-size: 1.5rem;
-    width: 100%;
-    text-align: center;
-    color: v.$color-brand;
+  margin-top: 0.5rem;
+  font-size: 1.6rem;
+  width: 100%;
+  text-align: center;
+  color: v.$color-brand;
+
+
+  @include m.desktop{
+    font-size: 2.2rem;
+  }
 
 }
 
-.mainSubtitle {   
-    color: #c3cdcd;
-    font-size: 1rem;
-    text-align: center;
+.mainSubtitle {
+  color: #ffffff;
+  font-size: 1.2rem;
+  text-align: center;
+  font-weight: 300;
+  text-transform: uppercase;
+
+
+  @include m.desktop{
+    font-size: 1.2rem;
+  }
+
 }
 
 .mainText {
-    font-size: 1rem;
-    line-height: 1.2;
-    padding: 1.5rem;
-    text-align: center;  
-    max-width: 920px;
-    margin: 0 auto;
-   
-    
+  font-size: 1.2rem;
+  line-height: 1.2;
+  padding: 1.5rem;
+  text-align: left;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding-bottom: 2.5rem;
+}
 
-
+.destionationsBlock{  
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 .mainFootertitle {
-    margin-top:2rem;
+  margin-top: 4rem;
   font-size: 1.5rem;
-    width: 100%;
-    text-align: center;
-    color: v.$color-brand;
+  width: 100%;
+  text-align: center;
+  color: v.$color-brand;
 }
 
-.mainFooterSubtitle{
-    font-size: 1rem;
+.mainFooterSubtitle {
+  margin-bottom: 2rem;
+  font-size: 1.2rem;
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: start;
 }
 
-//hashtags
+/*
 
 .hashtagsContainer {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 20px;
+  padding-bottom:4rem; 
+  padding-top:4rem; 
+  font-size: 1.2rem;
+  line-height: 1.2rem;
+  margin: 0 auto;
+
+
+  @include m.desktop {
+    flex-direction: row;
+    width:80%;
+    font-size: 1.2em;
+
+  }
 }
 
 .hashtagButton {
@@ -171,5 +204,8 @@
   &:hover {
     text-decoration: underline;
   }
-}
+}*/
 
+.closingBlock{
+  margin-top: 4rem;
+}
