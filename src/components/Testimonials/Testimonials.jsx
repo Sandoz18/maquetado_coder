@@ -45,7 +45,7 @@ const TestimonialCard = ({ rating, title, text, userName, date }) => {
 export const Testimonials = () => {
     return (
         <>
-            <div className={styles.testimonialsTitle}>Somos Bastante Populares, pero no se fíen solo de nuestra palabra </div>
+            <div className={styles.testimonialsTitle}>Somos bastante populares, pero no te quedes solo con nuestra palabra</div>
             <div className={styles.cardsContainer}>
                 {testimonialsData.map((item) => (
                     <TestimonialCard key={item.id} {...item} />

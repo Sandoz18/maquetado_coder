@@ -30,13 +30,5 @@ export const testimonialsData = [
     text: "Uso esto cada vez que viene alguien de afuera a visitarme, siempre encuentro algo nuevo para mostrarle.",
     userName: "Lucas Parada",
     date: "hace 4 días"
-  },
-  {
-    id: 5,
-    rating: 5,
-    title: "Excelente para planificar",
-    text: "Las categorías están buenísimas, se nota que está pensado para gente que quiere organizarse rápido.",
-    userName: "Sol Menese",
-    date: "hace 5 días"
-  }
+  },  
 ];

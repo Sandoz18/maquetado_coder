@@ -4,144 +4,165 @@
 .passContainer {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2rem;
   width: 100%;
   max-width: 400px;
-  margin: 0 auto;
-  margin-top: 0.8rem;
-  margin-bottom: 2rem;
-  
-
+  margin: 0.8rem auto 2.5rem;
 
   @include m.desktop {
     flex-direction: row;
-    max-width: 980px;
-    margin: 0 auto;
-    margin-bottom: 2rem;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 920px;
+    margin: 2rem auto 3rem;
+
   }
 
   .passInfo,
   .passCard {
     width: 100%;
-    margin-bottom: 1rem;
   }
 
   .passInfo {
     display: flex;
     flex-direction: column;
-    padding-left: 0.5rem;
-    text-align: left;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5rem;
+
   }
 
   .passTitle {
-    font-size: 1.2rem;
-    letter-spacing: 1.2px;
-    font-weight: 700;
-    margin-top: 2.5rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    letter-spacing: 1.8px;
+    font-weight: 600;
     color: #ffc107;
     text-transform: uppercase;
-
-    @include m.desktop {
-      text-align: center;
-    }
+    font-family: v.$font-body;
+    margin-bottom: 0.6rem;
   }
 
   .passSubtitle {
     font-weight: 300;
-    font-size: 1.2rem;
-    color: #f5efef;
-    margin-bottom: 1.9rem;
-    line-height: 1.2rem;
+    font-size: 1.15rem;
+    color: #cbd5e1;
+    margin-bottom: 2rem;
+    line-height: 1.5;
 
     @include m.desktop {
-      text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2.2rem;
     }
   }
 
   .passButton {
-    background-color: #2a8387;
-    color: #ffffff;
+    background-color: #ffc107;
+    color: #0a1118;
+    text-decoration: none;
     border: none;
-    border-radius: 24px;
-    padding: 1rem 2.3rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    padding: 1rem 2.2rem;
     font-size: 0.95rem;
     font-weight: 700;
-    width: fit-content;
     margin-top: auto;
     margin-bottom: 3rem;
     cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
 
     &:hover {
-      background-color: #21686b;
+      background-color: #ffb300;
+      transform: translateY(-2px);
     }
 
     @include m.desktop {
-      margin: 0 auto;
-      margin-bottom: 3rem;
+      font-size: 1.05rem;
+
     }
   }
 
   .passCard {
-    min-height: 300px;
-    max-width: 350px;
+    max-width: 360px;
     width: 100%;
-    background-color: #ffffff;
-    color: #000000;
+    color: #ffffff;
+    background-color: #111a24;
     box-sizing: border-box;
     border-radius: 16px;
-    border: 1px solid #e0e0e0;
-    font-size: 1rem;
     overflow: hidden;
+    background-image: linear-gradient(145deg,
+        rgba(255, 193, 7, 0.07) 0%,
+        rgba(255, 255, 255, 0.02) 45%,
+        transparent 100%);
+    border: 1px solid rgba(255, 193, 7, 0.25);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 193, 7, 0.5);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
   }
 }
 
 .passHeader {
-  background-color: #e8f4f4;
-  padding: 1.2rem;
+  padding: 1.5rem 1.5rem 0;
+  text-align: center;
 }
 
 .cardPrice {
-  color: #2e7d32;
-  font-weight: 800;
+  color: #ffc107;
+  font-weight: 700;
   text-align: right;
-  font-size: 1rem;
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+
+  .spanPrice {
+    color: #94a3b8;
+    font-weight: 400;
+    font-size: 0.85rem;
+    margin-right: 4px;
+   
+  }
 }
 
 .cardTitle {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  margin-top: 0.5rem;
+  letter-spacing: 0.8px;
+  margin-bottom: 0;
+  padding-bottom: 1px;
   text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 193, 7, 0.22);
 }
 
 .cardSubtitle {
-  font-size: 0.8rem;
+  font-size: 1rem;
+
 }
 
 .cardList {
   width: 100%;
   list-style: none;
-  padding: 1.2rem;
+  padding: 1.35rem 1.5rem 1.6rem;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .itemList {
   display: flex;
   align-items: flex-start;
   text-align: left;
-  line-height: 1.1;
+  line-height: 1.45;
   font-size: 0.95rem;
+  color: #e2e8f0;
 
   &::before {
-    content: "•";
-    color: #2e7d32;
-    font-size: 1.3rem;
-    line-height: 1;
+    content: "✓";
+    color: #ffc107;
+    font-size: 1.1rem;
     margin-right: 10px;
     flex-shrink: 0;
   }

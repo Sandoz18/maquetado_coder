@@ -3,13 +3,12 @@
 
 .exploradorContainer {
     box-sizing: border-box;
-    width:100%;    
+    width: 100%;
     max-width: 100%;
     margin: 3rem auto;
     text-align: center;
     padding: 0 1rem;
-    font-family: system-ui, -apple-system, sans-serif;
-    overflow:hidden;
+    overflow: hidden;
 
     @include m.desktop {
         max-width: 1200px;
@@ -17,16 +16,16 @@
 
 
     .exploradorMainTitle {
-        font-size: 1.5rem;
-        font-weight: 500;
-        letter-spacing: 0.5px;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 2px;
         line-height: 1.5rem;
-        color: #0081c9;
+        color: #ffc107;
         text-transform: uppercase;
     }
 
     .exploradorTitle {
-        font-size: 1.8rem;
+        font-size: 1.3rem;
         line-height: 1.8rem;
         font-weight: 500;
         margin: 0.5rem 0;
@@ -34,12 +33,13 @@
     }
 
     .exploradorSubtitle {
-        font-size: 1rem;
-        color: #d8b2b2;
+        font-size: 1.2rem;
+        color: #f0e5e5;
         margin-bottom: 2rem;
+        line-height: 1.25rem;
 
-        .goBuenosaires {
-            color: #1a1a1a;
+        .goBuenosAires {
+            color: #eae0e0;
         }
     }
 }
@@ -49,10 +49,10 @@
     width: 100%;
     display: flex;
     flex-wrap: nowrap;
-    overflow-x:auto ;
+    overflow-x: auto;
     max-width: 100vw;
-    gap: 8px;    
-    justify-content: flex-start;   
+    gap: 8px;
+    justify-content: flex-start;
     padding-bottom: 1rem;
     margin-bottom: 2rem;
     list-style: none;
@@ -65,42 +65,41 @@
         flex: 0 0 auto;
 
         .tabButton {
-            background: #f0f2f5;
-            border: 1px solid transparent;
+            background-color: #111a24;
+            border: 1px solid rgba(255, 193, 7, 0.2);
             padding: 0.6rem 1.2rem;
-            border-radius: 20px;
+            border-radius: 8px;
             font-size: 0.9rem;
             font-weight: 500;
-            color: #4a4a4a;
+            color: #d5dde5;
             cursor: pointer;
             transition: all 0.2s ease;
 
             &:hover {
                 background: #e4e6eb;
+                color: #0a1118;
             }
 
             &.activeTab {
-                background: #1a1a1a;
-                color: #ffffff;
+                background: #cbcac49d;
+                color: #0a1118;
             }
         }
     }
 }
 
 
-.cardsGrid {    
+.cardsGrid {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     overflow-x: auto;
-    gap:1rem;
+    gap: 1rem;
     padding-bottom: 1rem;
     scroll-snap-type: x mandatory;
 
     @include m.desktop {
-        gap:1.5rem
-        
-        
+        gap: 1.5rem
     }
 
 
@@ -153,9 +152,9 @@
     h4 {
         font-size: 0.95rem;
         font-weight: 600;
-        color: #1a1a1a;
+        color: #fefbfb;
         margin: 0 0 0.4rem 0;
-        line-height: 1.3;
+        line-height: 1;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         line-clamp: 2;
@@ -168,14 +167,15 @@
         align-items: center;
         gap: 0.25rem;
         font-size: 0.85rem;
+        margin-top: auto;
 
         .star {
-            color: #0081c9;
+            color: #e5ff00;
         }
 
         .score {
             font-weight: 700;
-            color: #1a1a1a;
+            color: #ece6e6;
         }
 
         .reviews {
@@ -185,9 +185,18 @@
 }
 
 .todasBtn {
-    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    font-weight: 600;
     margin-top: 3rem;
-    padding: 1rem 4rem;
-    border-radius: 32px;  
+    padding: 0.8rem 6rem;
+    border-radius: 8px;
     margin-bottom: 2rem;
+    background-color: #ffc107;
+    color: #0a1118;
+    border: none;
+    text-transform: uppercase;
 }

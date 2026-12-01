@@ -64,17 +64,12 @@ export const MainContent = () => {
 
   return (
     <div className={styles.mainContent}>
-      <h5 className={styles.mainTitle}>Descubrí nuestros destinos</h5>
       <h3 className={styles.mainSubtitle}>Explora la belleza de Argentina</h3>
+      <h5 className={styles.mainTitle}>Descubrí nuestros destinos</h5>
+      
 
       <p className={styles.mainText}>
-        Explora glaciares milenarios, escala volcanes, navega por ríos caudalosos
-        y descubre la rica biodiversidad de nuestros bosques. Con guías expertos
-        y equipos de última generación, cada excursión es una oportunidad única
-        para conectar con la naturaleza. Desde trekking en la Cordillera de los
-        Andes hasta buceo en las aguas cristalinas de la Patagonia, te ofrecemos
-        experiencias inolvidables en destinos únicos. ¡Reservá ahora y viví
-        Argentina como nunca antes!
+       Explorá glaciares milenarios, escalá volcanes y navegá por ríos caudalosos de la Patagonia. Con guías expertos y equipos de última generación, cada excursión es una oportunidad única para conectar con la naturaleza
       </p>
 
       {/* <div className={styles.hashtagsContainer}>

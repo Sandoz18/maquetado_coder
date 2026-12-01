@@ -2,109 +2,124 @@
 @use "../../styles/mixins" as m;
 
 .testimonialsTitle {
-  color: #ffffff;
-  font-size: 1.5rem;
-  font-weight: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+   color:#f8fafc;
+  font-size: 1.4rem;
+  font-weight: 500;
   box-sizing: border-box;
   padding: 0.5rem;
   text-align: center;
-  line-height: 1.5rem;
+  line-height: 1.4rem;
 }
 
 .cardsContainer {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  justify-content: center;
-  margin: 2rem auto;
-  width:1200px;
-  padding:2rem;
+  gap: 20px;
+  justify-content: center; 
+  align-items: center;
+  margin: 1rem auto; 
+  max-width: 280px; 
+  
 
 
   @include m.desktop {
+    display: flex;
     flex-direction: row;
+    align-items: stretch;
+    max-width:1200px;
+    width:100%;
   }
 
   .card {
     display: flex;
     flex-direction: column;
-    background-color: #faf8f3;
-    border: 1px solid #ece8df;
-    border-radius: 16px;
+    background-color: #111a24;
+    color:#d3d9e2;    
+    border-radius: 18px;
     box-sizing: border-box;
-    padding: 8px 12px;
-    flex: 1 1 0;
-    width: 280px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    transition: transform 0.2s;
-      margin-bottom: 0.5rem;
+    padding:24px;
+    flex: 1 1 0;    
+    border:1px solid rgba(255, 193, 7, 0.28);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease;
+      margin-bottom: 2.5rem;
 
     &:hover {
       transform: translateY(-4px);
     }
 
-    @include m.desktop {
-      width: 220px;
-    }
-
-  }
 
   .cardTitle {
-    color: #2a8387;
+    text-align: center;
+    color: #d2d6da;
     font-weight: 500;
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     margin: 0.5rem 0 0.5rem;
 
   }
 
   .cardText {
-    text-align: left;
-    font-size: 0.9rem;
-    line-height: 1.2;
-    color: #555;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #9b8e8e;
     margin: 0 0 1.25rem;
   }
 
+    }
 
   .cardRating {
-    color: #e5a52b;
+    color: #ffa600;
     font-size: 1.25rem;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     display: block;
     margin-bottom: 0.4rem;
     background: linear-gradient(180deg, #ffd873 0%, #e5a52b 55%, #b97a12 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 1px 1px rgba(120, 70, 0, 0.35));
+    filter: drop-shadow(0 1px 1px rgba(120, 70, 0, 0.15));
   }
 
 
   .avatar {
-    background-color: #2a8387;
+    background-color: #0A1118;
     color: #ece8df;
     border-radius: 50%;
     padding: 8px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 
-  .cardAuthor {
-    position:relative;
+  .cardAuthor {    
     display: flex;
     flex-wrap: nowrap;
     text-align: center;
-    gap: 12px;
-    text-align: left;
+    gap: 12px;    
     margin-top: auto;
-    border-top: 1px solid #e4dfd3;
+    border-top: 1px solid #84817a;
     padding-top:1rem;
+    color: #ece8df;
   }
 
   .authorInfo {
     display: flex;
     flex-direction: column;
     line-height: 1.3;
+  }
+
+  .authorName{
+    font-size: 1rem!important;
+  }
+
+  .cardDate{
+    font-size: 0.8rem;
+    color: #ffa600;
   }
 
 }

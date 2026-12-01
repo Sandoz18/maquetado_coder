@@ -28,7 +28,7 @@ export const ExplorarAtracciones = () => {
             <div className={styles.exploradorMainTitle}>ESPECIAL BUENOS AIRES EXPERIENCE</div>
             <div className={styles.exploradorTitle}>Acceso a más de 30 atracciones en Buenos Aires</div>
             <div className={styles.exploradorSubtitle}>Desde el Obelisco hasta una clase de tango en San Telmo,
-                <span className={styles.goBuenosAires}>¡vívelo todo con un pase Go Buenos Aires!</span></div>
+                <span className={styles.goBuenosAires}> ¡viví la experiencia que tenemos para vos!</span></div>
 
 
             <AtraccionesTabs
