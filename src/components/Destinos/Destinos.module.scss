@@ -6,29 +6,34 @@
     justify-content: space-between;
     flex-direction: column;
     width: 100%;
-    
+    background-color: #0A1118;
+    padding-top: 32px;
+
 }
 
 
 .destinosTitle {
     font-size: 2rem;
     font-weight: 700;
-    color: #224259;
-    margin: 16px;   
-    text-align: center;    
+    color: #ffC107;
+    margin: 16px;
+    text-align: center;
     line-height: 2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
 }
 
 .destinosText {
     text-align: center;
     margin: 8px;
     letter-spacing: 1px;
-    width: 80%;
+    max-width: 720px;
     margin: 0 auto;
-    line-height: 1rem;
+    line-height: 1.5rem;
     font-family: 'Inter';
     font-weight: 500;
-    font-size: 1rem;
+    font-size: 1.2rem;
+    color: #ffffff;
 }
 
 $border-radius: 16px;
@@ -36,52 +41,114 @@ $shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.1);
 $shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
 $transition-time: 0.4s ease;
 
-//cards
+//cards**************************************************************************
+
+
 .cardsContainer {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 1.5rem;
     padding: 2rem 1rem;
-
 }
 
 .destinoCard {
-    width: 300px;
-    height: 320px;
-    background-color: #ffff;
-    border-radius: $border-radius;
-    overflow: hidden;
-    box-shadow: $shadow-soft;
     display: flex;
     flex-direction: column;
     position: relative;
-    transition: transform $transition-time, box-shadow $transition-time;
+    background-color: #111a24;
+    width: 320px;
+    height: 340px;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 50%, rgba(16, 21, 24, 0.75));
+    }
+
+    box-shadow: $shadow-soft;
+    transition: transform $transition-time,
+    box-shadow $transition-time;
 
     &:hover {
-        transform: translateY(-5px);
+        transform: scale(1.03);
         box-shadow: $shadow-hover;
+
     }
+}
+
+.cardBadge {
+    position: absolute;
+    background-color: #111a24;
+    color: #e1dfd9;
+    padding: 0.5rem 1rem;
+    z-index: 5;
+    top: 1rem;
+    right: 1rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
 }
 
 .destinoCardImage {
     width: 100%;
-    height: 260px;
+    height: 55%;
     object-fit: cover;
     display: block;
+    z-index: 4;
+}
 
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    position: relative;
 
 }
 
 .destinoCardTitle {
-    text-align: center;
-    margin: 5px;
-    font-weight: 600;
+    margin: 0;
+    padding-left: 2rem;
+    padding-top: 0.5rem;
+    font-weight: 500;
+    color: #ffffff;
+    font-size: 1.1rem;
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.8),
+        0 4px 12px rgba(0, 0, 0, 0.6);
+    z-index: 1;
 
 }
 
+.destinoCardDescripcion {
+    color: #ffffff;
+    line-height: 1rem;
+    padding: 0 1rem;
+    z-index: 1001;
+    font-size: 0.9rem;
+    font-weight: 300;
+
+}
+
+.btnDestinos {
+    background-color: #ffC107;
+    border: none;
+    padding: 0.3rem 1.2rem;
+    z-index: 1000;
+    border-radius: 8px;
+    width: fit-content;
+    text-align: center;
+    margin: 0 auto;
+    font-size: 1rem;
+
+}
+
+//***************************************************************//
+
 .exploraContainer {
-    background-color: #224259;
+    background-color: #111a24;
     margin-top: 15px;
     padding: 30px;
     display: flex;
@@ -90,12 +157,12 @@ $transition-time: 0.4s ease;
 }
 
 .exploraTitle {
-    font-size: 1.5rem;
-    font-weight: 800;
+    font-size: 1.2rem;
+    font-weight: 700;
     color: #ffff;
 
     @include m.desktop {
-        font-size: 2rem;
+        font-size: 1.8rem;
     }
 }
 
@@ -127,46 +194,47 @@ $transition-time: 0.4s ease;
 }
 
 .galleryContainer {
-    display:flex;
+    display: flex;
+    flex-direction: column;
     gap: 12px;
-    padding:0 16px 8px;
+    padding: 0 16px 8px;
     width: 100%;
     box-sizing: border-box;
     overflow-x: auto;
-     scroll-snap-type: x mandatory;
+    scroll-snap-type: x mandatory;
 
     @include m.desktop {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         grid-auto-rows: 240px;
-        overflow:visible;
-        max-width:1600px;
-        margin:0 auto;
-        padding:2rem;
+        overflow: visible;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 2rem;
     }
 
     .galleryItem {
-        position:relative;
+        position: relative;
         flex: 0 0 80%;
         height: 280px;
-        margin:0;
+        margin: 0;
         overflow: hidden;
         border-radius: 16px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-         scroll-snap-align: center;
+        scroll-snap-align: center;
         //transition: transform 0.3s ease;
 
-       // &:hover {
+        // &:hover {
         //    transform: translateY(-4px);
-       // }
+        // }
 
-        @include m.desktop{
-            flex:unset;
-            height:auto;
+        @include m.desktop {
+            flex: unset;
+            height: auto;
 
-            &first-child{
+            &first-child {
                 grid-column: span 2;
-                grid-row:span 2;
+                grid-row: span 2;
             }
         }
     }
@@ -176,36 +244,37 @@ $transition-time: 0.4s ease;
         height: 100%;
         object-fit: cover;
         display: block;
-       transition: transform 0.4s ease;
+        transition: transform 0.4s ease;
     }
 
-    .galleryCaption{
-        position:absolute;
+    .galleryCaption {
+        position: absolute;
         inset: auto 0 0 0;
-        padding:28px 12px 10px;
-        display:flex;
+        padding: 28px 12px 10px;
+        display: flex;
         flex-direction: column;
-        text-align:left;
-        color:#ffff;
+        text-align: left;
+        color: #ffff;
         background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
-        transition:opacity 0.25s, ease;
+        transition: opacity 0.25s, ease;
 
-        span{
-            font-size:0.85rem;
-            opacity:0.85;
+        span {
+            font-size: 0.85rem;
+            opacity: 0.85;
         }
     }
 
-    @media (hover:hover){
-        .galleryCaption{
-            opacity:0;
+    @media (hover:hover) {
+        .galleryCaption {
+            opacity: 0;
         }
 
-        .galleryItem:hover{
-            .galleryCaption{
-                opacity:1;
+        .galleryItem:hover {
+            .galleryCaption {
+                opacity: 1;
             }
-            .galleryImage{
+
+            .galleryImage {
                 transform: scale(1.05);
             }
         }

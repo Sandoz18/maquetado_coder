@@ -8,9 +8,9 @@ export const Destinos = () => {
 
     return (
         <section className={styles.destinosContainer}>
-            <h1 className={styles.destinosTitle}>Elegí próximo destino!</h1>
+            <h1 className={styles.destinosTitle}>Elegí tu próximo destino!</h1>
             <p className={styles.destinosText}>Montañas, lagos, playas y glaciares te esperan. Contanos qué tipo de viajero sos y te ayudamos a armar la escapada ideal.</p>
-            <DestinosCards />
+            <DestinosCards />                      
             <ExploraArgentina />
             <Gallery/>
             <Alojamientos />
